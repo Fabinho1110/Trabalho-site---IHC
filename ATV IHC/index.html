@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Princípios de Acessibilidade Geral e Digital</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header role="banner">
+    <div class="header-inner">
+      <h1>Princípios de Acessibilidade Geral e Digital</h1>
+      <nav aria-label="Navegação principal">
+        <ul>
+          <li><a href="#geral">Acessibilidade Geral</a></li>
+          <li><a href="#digital">Acessibilidade Digital</a></li>
+          <li><a href="#importancia">Importância</a></li>
+          <li><a href="#fontes">Fontes</a></li>
+        </ul>
+      </nav>
+
+      <div class="controls" aria-hidden="false" aria-label="Controles de acessibilidade">
+        <button id="decreaseFont" aria-label="Diminuir fonte" title="Diminuir fonte">A-</button>
+        <button id="resetFont" aria-label="Resetar fonte" title="Resetar fonte">A</button>
+        <button id="increaseFont" aria-label="Aumentar fonte" title="Aumentar fonte">A+</button>
+        <button id="toggleContrast" aria-pressed="false" aria-label="Alternar alto contraste" title="Alto contraste">Contraste</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" role="main">
+    <section id="geral" aria-labelledby="geral-title">
+      <h2 id="geral-title">Acessibilidade Geral</h2>
+      <p>
+        Acessibilidade geral refere-se ao conjunto de medidas físicas, sociais e atitudinais que permitem
+        que pessoas com diferentes necessidades de mobilidade, percepção ou cognição utilizem espaços
+        e serviços com autonomia e segurança. Exemplos incluem rampas, corrimãos, sinalização tátil e
+        sinalização visual com contraste adequado.
+      </p>
+
+      <figure>
+    <img src="IMG/Imagem _diagrama.png">
+</figure>
+
+
+      <ul>
+        <li>Rampas e corrimãos para mobilidade reduzida</li>
+        <li>Sinalização em alto-contraste e com símbolos táteis</li>
+        <li>Espaços e mobiliário acessíveis</li>
+      </ul>
+    </section>
+
+    <section id="digital" aria-labelledby="digital-title">
+      <h2 id="digital-title">Acessibilidade Digital</h2>
+      <p>
+        Acessibilidade digital visa tornar páginas web, aplicações e conteúdos eletrônicos utilizáveis
+        por todas as pessoas, incluindo aquelas com deficiências visuais, auditivas, motoras ou cognitivas.
+        Princípios importantes incluem conteúdo percepível, operável, compreensível e robusto (WCAG).
+      </p>
+
+      <h3>Práticas comuns:</h3>
+      <ol>
+        <li>Texto alternativo (alt) descritivo em imagens</li>
+        <li>Navegação por teclado e ordem lógica do conteúdo</li>
+        <li>Compatibilidade com leitores de tela</li>
+        <li>Contraste de cores adequado e opções de aumento de fonte</li>
+      </ol>
+    </section>
+
+    <section id="importancia" aria-labelledby="importancia-title">
+      <h2 id="importancia-title">Importância da Acessibilidade no Desenvolvimento de Interfaces</h2>
+      <p>
+        Desenvolver interfaces acessíveis é ético, muitas vezes exigido por lei, e traz vantagens de usabilidade
+        para todos os usuários. Interfaces acessíveis ampliam o público-alvo, melhoram a experiência do usuário
+        e reduzem riscos legais.
+      </p>
+
+      <h3>Benefícios:</h3>
+      <ul>
+        <li>Inclusão digital e social</li>
+        <li>Melhora na experiência do usuário</li>
+        <li>Maior alcance de mercado</li>
+      </ul>
+    </section>
+
+    <section id="fontes" aria-labelledby="fontes-title">
+      <h2 id="fontes-title">Fontes</h2>
+      <p>Os conceitos foram pesquisados nas seguintes referências:</p>
+      <ul>
+        <li>W3C — Web Content Accessibility Guidelines (WCAG) 2.1</li>
+        <li>Google Scholar — artigos sobre acessibilidade digital</li>
+        <li>Materiais didáticos de Interação Humano-Computador</li>
+      </ul>
+
+      <h3>Referências (exemplo ABNT):</h3>
+      <p>
+        W3C. Web Content Accessibility Guidelines (WCAG) 2.1.<br>
+        OPENAI. ChatGPT. Respostas sobre acessibilidade. Acesso em: 20 nov. 2025.<br>
+        SILVA, J. Acessibilidade Digital: princípios e práticas. 2020.
+      </p>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <p>Fabio Luiz Baitala Filho — Site sobre Acessibilidade — 2025</p>
+  </footer>
+
+  <script>
+    // ===== JavaScript para recursos de acessibilidade (melhorado) =====
+    (function(){
+      const root = document.documentElement;
+      const increaseBtn = document.getElementById('increaseFont');
+      const decreaseBtn = document.getElementById('decreaseFont');
+      const resetBtn = document.getElementById('resetFont');
+      const contrastBtn = document.getElementById('toggleContrast');
+
+      const FONT_STEP = 0.1; 
+      const MIN_FONT = 0.8;
+      const MAX_FONT = 2.5;
+
+      function getBaseFont(){
+        return parseFloat(getComputedStyle(root).getPropertyValue('--base-font') || '1');
+      }
+      function setBaseFont(value){
+        value = Math.max(MIN_FONT, Math.min(MAX_FONT, value));
+        root.style.setProperty('--base-font', value.toFixed(2));
+        try{ localStorage.setItem('acess_font', getBaseFont()); }catch(e){}
+      }
+
+      increaseBtn.addEventListener('click', ()=> setBaseFont(getBaseFont() + FONT_STEP));
+      decreaseBtn.addEventListener('click', ()=> setBaseFont(getBaseFont() - FONT_STEP));
+      resetBtn.addEventListener('click', ()=> setBaseFont(1));
+
+      contrastBtn.addEventListener('click', ()=>{
+        const pressed = contrastBtn.getAttribute('aria-pressed') === 'true';
+        contrastBtn.setAttribute('aria-pressed', String(!pressed));
+        document.body.classList.toggle('contraste');
+        try{ localStorage.setItem('acess_contraste', String(!pressed)); }catch(e){}
+      });
+
+      // Restaurar preferências
+      try{
+        const preferencia = localStorage.getItem('acess_contraste');
+        if(preferencia === 'true') document.body.classList.add('contraste');
+        const fontPref = parseFloat(localStorage.getItem('acess_font'));
+        if(!isNaN(fontPref)) setBaseFont(fontPref);
+      }catch(e){}
+
+      // Atalhos de teclado: Ctrl + + / Ctrl + - / Ctrl + 0
+      window.addEventListener('keydown', (e)=>{
+        if(e.ctrlKey && (e.key === '+' || e.key === '=')){
+          e.preventDefault(); setBaseFont(getBaseFont() + FONT_STEP);
+        }
+        if(e.ctrlKey && (e.key === '-')){
+          e.preventDefault(); setBaseFont(getBaseFont() - FONT_STEP);
+        }
+        if(e.ctrlKey && e.key.toLowerCase() === '0'){
+          e.preventDefault(); setBaseFont(1);
+        }
+      });
+
+      // Preferência de redução de movimento
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if(prefersReduced.matches) document.body.classList.add('reduced-motion');
+
+    })();
+  </script>
+</body>
+</html>
